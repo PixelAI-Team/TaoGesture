@@ -1,0 +1,1 @@
+var t=(()=>{try{if(parent!==window&&typeof parent.TG_MOBILE=="boolean")return parent.TG_MOBILE}catch{}return matchMedia("(max-width: 735px)").matches||navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=740||/iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent)})();export{t as a};

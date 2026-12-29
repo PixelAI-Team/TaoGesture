@@ -42,8 +42,8 @@
       document.head.append(cover)
     }
   })();</script>
-  <link rel="stylesheet" href="styles.c7df01071bd224.css">
-  <script type="module" src="bundles/home-ZT5LDOPM.js"></script>
+  <link rel="stylesheet" href="styles.d9b2a320187ddf.css">
+  <script type="module" src="bundles/home-5OI75BSL.js"></script>
 </head>
 <body>
   <a class="skip" href="#applications">Skip to Applications</a>
@@ -152,18 +152,25 @@
        <div id="lead-cases" role="group" aria-label="Choose a gesture scene"></div>
        <button type="button" class="scene-arrow" id="lead-prev" aria-label="Previous scene" aria-controls="lead-cases" title="Previous scene"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"></path></svg></button>
        <div class="lead-media">
-       <video id="lead-film" playsinline muted preload="metadata" aria-label="SMPL-X, SMPL-X–Guided 3DGS Avatar and SMPL-X–Guided H3."></video>
-       <script>(function(){const firstFilms = [{"poster":"assets/lead/en/case-2.jpg?v=5ae39394bfe316","src":"assets/lead/en/case-2.mp4?v=911bf23d461d6f","bytes":1513928},{"poster":"assets/lead/case-2.jpg?v=e6e31ff24f356b","src":"assets/lead/case-2.mp4?v=16c252129fe143","bytes":2006515}];
+       <video id="lead-film" playsinline webkit-playsinline muted preload="metadata" aria-label="SMPL-X, SMPL-X–Guided 3DGS Avatar and SMPL-X–Guided H3."></video>
+       <script>(function(){const firstFilms = [{"poster":"assets/lead/en/case-2.jpg?v=5ae39394bfe316","src":"assets/lead/en/case-2.mp4?v=911bf23d461d6f","bytes":1513928,"mobile":{"src":"assets/lead/en/mobile/case-2.mp4?v=49a7efc15a8ab7","bytes":448982}},{"poster":"assets/lead/case-2.jpg?v=e6e31ff24f356b","src":"assets/lead/case-2.mp4?v=16c252129fe143","bytes":2006515,"mobile":{"src":"assets/lead/mobile/case-2.mp4?v=aec728ed40a2d6","bytes":603739}}];
 
          const film=document.getElementById('lead-film')
          const first=firstFilms[Number(new URLSearchParams(location.search).get('lang')==='zh')]
          film.poster=first.poster
-         film.dataset.bytes=first.bytes
+         const phone=window.TG_MOBILE=matchMedia('(max-width: 735px)').matches||
+           (navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<=740)||
+           /iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent)
+         const source=phone?first.mobile:first
+         film.dataset.bytes=source.bytes
+         film.muted=film.defaultMuted=film.playsInline=true
          if(!navigator.connection?.saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches && (!location.hash||location.hash==='#top')){
            film.preload='auto'
-           film.src=first.src
+           if(phone)film.autoplay=true
+           film.src=source.src
          }
        })();</script>
+       <button id="lead-start" type="button" hidden aria-label="Play motion"><svg aria-hidden="true"><use href="#play"></use></svg></button>
        <div class="lead-shot">
        <canvas id="lead-space" tabindex="-1" role="group" aria-label="3D gesture comparison. Use arrow keys to rotate, plus or minus to zoom, and Home to reset." hidden></canvas>
        <svg class="lead-overlay" aria-hidden="true" viewBox="0 0 1344 728">
