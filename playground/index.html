@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="mark.svg">
+<script>if(window!==parent)document.documentElement.classList.add('embedded')</script>
+<title>TaoGesture · 展厅导览</title>
+<link rel="stylesheet" href="stage.14644b5d0a4504.css">
+<script src="zh.4edc9c9e6f27d2.js"></script>
+<script type="module" src="../bundles/store-H32ZVMER.js"></script>
+</head>
+<body data-mode="tour">
+<main>
+<div class="mast"><div class="brand"><img src="mark.svg" alt=""><span>TaoGesture</span></div><span class="project">TaobaoVision <span>未来旗舰店</span></span></div>
+<article class="playground" aria-labelledby="pg-title">
+<header><div class="app-heading"><h1 id="pg-title">TaobaoVision</h1><p id="pg-subtitle">虚拟展厅中的 3D 数字人交互</p></div>
+<nav id="menu" aria-label="业务场景"></nav>
+<button id="locale" aria-label="English" lang="en">EN</button></header>
+<div class="layout" id="layout">
+<section>
+  <div id="viewer">
+   <div id="screen"><div id="stage">
+    <canvas tabindex="-1" id="world" aria-label="三维场景。拖动旋转，滚轮缩放，右键拖动平移，点击聚焦。"></canvas>
+    <video id="tour" muted playsinline autoplay loop preload="auto" aria-label="68 秒展厅导览"></video>
+    <div id="handMarks" aria-hidden="true"><i></i><i></i></div>
+    <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"></path><path class="silence" d="m16 9 6 6m0-6-6 6"></path><path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"></path></svg><span>开启配音</span></button>
+    <div id="filmLabel"><i></i><span id="filmLocation">展厅导览</span></div>
+    <button id="bigPlay" aria-label="播放导览" hidden>▶</button>
+    <div class="hud"><div id="badge"><i></i><span id="focusName">3D 空间</span></div>
+    <div class="actions">
+ <button id="resume" class="pill" title="继续导览"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4.1 10a8.3 8.3 0 1 1 2 8"></path></svg><span>继续导览</span></button>
+ <button id="all" class="pill" title="全店俯瞰"><svg viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8zM2 12l10 6 10-6M2 16l10 6 10-6"></path></svg><span>全店俯瞰</span></button>
+     <button id="solo" hidden>单独查看</button>
+     <button type="button" id="store-follow" hidden aria-pressed="true" aria-label="Head follows camera">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+    <path d="M3 7V4h4m10 0h4v3M3 17v3h4m10 0h4v-3"></path>
+    <path d="M4 12s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5Z"></path>
+    <circle cx="12" cy="12" r="2.3"></circle>
+  </svg>
+</button>
+     <button id="home" title="恢复推荐机位 (R)" aria-label="重置视角"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4.1 10a8.3 8.3 0 1 1 2 8"></path></svg></button>
+     <button id="full" title="全屏 (F)" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"></path></svg></button>
+    </div></div>
+    <div id="split" hidden>
+     <div id="divider" role="slider" aria-label="Mesh" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><span><svg viewBox="0 0 24 24"><path d="M9 8l-4 4 4 4m6-8 4 4-4 4"></path></svg></span></div>
+    </div>
+    <div id="labels"></div><span id="hover" hidden></span><span id="spinHint" hidden></span>
+    <span id="msg" role="status" hidden></span>
+    <div class="scale"><button id="plus" aria-label="拉近">+</button><button id="minus" aria-label="拉远">−</button></div>
+   </div>
+   <div id="concept"><div><b>Stroke</b><span id="when"></span></div><div><b>Form</b><span id="how"></span></div></div>
+   <div id="speech" hidden>
+    <div class="spoken"><button id="strokeJump"><span>Stroke</span><strong id="peakTime"></strong></button>
+    <button id="again"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3.7 10a8.6 8.6 0 1 1 2 8"></path></svg><span>复听</span></button></div>
+    <div id="spokenLine"></div>
+    <div class="formLine"><span>Form</span><b id="shape"></b></div>
+   </div></div>
+   <div id="transport">
+    <button id="play" title="暂停导览" aria-label="暂停导览"><svg viewBox="0 0 24 24"><path d="M7 5v14M17 5v14"></path></svg></button>
+    <span id="now">00:00</span><div class="rail"><input id="seek" type="range" step="0.04166667" min="0" max="68" value="0" aria-label="导览进度"></div><span class="end">01:08</span>
+    <button id="enter" disabled aria-busy="true" data-phase="pending"><i aria-hidden="true"></i><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12m9-5-9 5-9-5"></path></svg><span aria-live="polite">3D 资产加载中</span><b>↗</b></button>
+   </div>
+   <div id="motion" hidden>
+    <button id="motionPlay"><svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z"></path></svg></button>
+    <span id="audioDock"></span>
+    <button id="replay" aria-label="重播动作"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3.7 10a8.6 8.6 0 1 1 2 8"></path></svg></button>
+    <div id="take"><button id="greeting"></button><button id="farewell"></button></div>
+    <div class="rail"><input id="scrub" type="range" min="0" max="164" step="1" value="0"></div>
+    <output id="stamp" for="scrub"></output>
+    <button id="inspect"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="M12 2v20"></path></svg><span>SMPL-X</span></button>
+   </div>
+   <div id="tools" aria-label="选择观察对象"></div>
+  </div>
+  <p id="tourHint" role="status">选择展位进入 3D 互动。</p>
+  <p class="hint">拖动环绕 · 滚轮缩放 · 右键平移 · 点击主装置或门头近看 · 双击商品单独查看</p>
+</section>
+<aside id="story">
+ <div class="intro">
+  <div class="eyebrow"><span id="number"></span><span id="role"></span></div>
+  <h2 id="title"></h2>
+  <button id="formExample" hidden></button>
+  <a class="vehicle-credit" href="vehicle-credits.html" target="_blank" rel="noopener">车辆素材说明 ↗</a>
+ </div>
+ <section id="timing" class="factor" aria-labelledby="strokeLabel">
+  <div class="current">
+   <span id="strokeLabel" class="strokeTitle">Stroke</span>
+   <strong class="peakReadout"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6l4 2"></path></svg><time id="timecode"></time></strong>
+   <button id="peakButton"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"></circle><path d="M12 2v4m0 12v4M2 12h4m12 0h4"></path><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle></svg><span></span></button>
+  </div>
+  <div class="measure" aria-hidden="true"><span id="scope"></span><span>00:00</span><span id="peakScale"><span id="otherPeaks"></span><i class="spanBand"></i><i class="apex"></i></span><span id="spanEnd"></span></div>
+  <div id="lines" role="group"></div>
+ </section>
+ <section id="gesture" class="factor" aria-labelledby="kind" aria-live="polite">
+  <div class="current"><span id="kind">Form</span><strong id="action"></strong><button id="detail"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"></circle><path d="M15 15l6 6M7 10h6m-3-3v6"></path></svg><span>手势特写</span></button></div>
+  <dl id="caption"><div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div></dl>
+ </section>
+</aside>
+</div>
+</article>
+<footer><span>中文配音 · AI 合成语音 · Avatar 与 SMPL-X 同帧对照</span><span>TaobaoVision</span></footer>
+<noscript>请开启 JavaScript 以查看 3D 场景。</noscript>
+</main>
+</body></html>

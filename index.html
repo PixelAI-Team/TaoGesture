@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="TaoGesture presents StrokeForm, a framework for semantic co-speech gesture generation with kinematically grounded motion tokens.">
+  <meta name="author" content="Jingchuan Hu, Hongyun Yu, Gaige Wang, Jianchuan Chen, Zhiwen Chen, Chengfei Lv">
+  <meta name="citation_title" content="StrokeForm: Semantic Co-Speech Gesture Generation with Kinematically Grounded Motion Tokens">
+  
+    <meta name="citation_author" content="Jingchuan Hu">
+    <meta name="citation_author_institution" content="Taobao3D Team, Alibaba Group">
+  
+    <meta name="citation_author" content="Hongyun Yu">
+    <meta name="citation_author_institution" content="Taobao3D Team, Alibaba Group">
+  
+    <meta name="citation_author" content="Gaige Wang">
+    <meta name="citation_author_institution" content="Taobao3D Team, Alibaba Group">
+  
+    <meta name="citation_author" content="Jianchuan Chen">
+    <meta name="citation_author_institution" content="Taobao3D Team, Alibaba Group">
+  
+    <meta name="citation_author" content="Zhiwen Chen">
+    <meta name="citation_author_institution" content="Taobao3D Team, Alibaba Group">
+  
+    <meta name="citation_author" content="Chengfei Lv">
+    <meta name="citation_author_institution" content="Taobao3D Team, Alibaba Group">
+  
+  <meta name="citation_conference_title" content="International Conference on Learning Representations">
+  <meta name="citation_publication_date" content="2027">
+  <title>TaoGesture · StrokeForm · ICLR 2027</title>
+  <link rel="icon" href="mark.svg">
+  <script>(function(){const covers = ["assets/lead/en/case-2.jpg?v=5ae39394bfe316","assets/lead/case-2.jpg?v=e6e31ff24f356b"];
+
+    if(!location.hash || location.hash==='#top'){
+      const cover=document.createElement('link')
+      cover.rel='preload'
+      cover.as='image'
+      cover.fetchPriority='high'
+      cover.href=covers[Number(new URLSearchParams(location.search).get('lang')==='zh')]
+      document.head.append(cover)
+    }
+  })();</script>
+  <link rel="stylesheet" href="styles.077ac5b7d3212a.css">
+  <script type="module" src="bundles/home-XL65R75H.js"></script>
+</head>
+<body>
+  <a class="skip" href="#applications">Skip to Applications</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    
+    <filter id="form-timing-blue" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix type="matrix" values=".36 .47 .17 0 0  .36 .47 .17 0 0  .36 .47 .17 0 0  0 0 0 1 0"></feColorMatrix>
+      <feComponentTransfer result="palette">
+        <feFuncR type="table" tableValues="0.00000 0.00438 0.00877 0.01315 0.01754 0.02192 0.02631 0.03069 0.03507 0.03553 0.03992 0.04431 0.04869 0.05308 0.05746 0.06184 0.06622 0.07062 0.07500 0.07938 0.08376 0.08815 0.09253 0.09691 0.10131 0.10177 0.10615 0.11053 0.11492 0.11930 0.12368 0.12808 0.13246 0.13684 0.14122 0.14561 0.14999 0.15437 0.15876 0.16315 0.16753 0.16799 0.17238 0.17676 0.18114 0.18553 0.18992 0.19430 0.19868 0.20306 0.20745 0.21184 0.21622 0.22061 0.22499 0.22937 0.23375 0.23422 0.23860 0.24299 0.24737 0.25176 0.25614 0.26052 0.26491 0.26930 0.27368 0.27806 0.28245 0.28683 0.29121 0.29560 0.29999 0.30045 0.30483 0.30922 0.31360 0.31798 0.32236 0.32676 0.33114 0.33552 0.33991 0.34429 0.34867 0.35306 0.35745 0.36183 0.36621 0.36667 0.37106 0.37544 0.37982 0.38422 0.38860 0.39298 0.39736 0.40175 0.40613 0.41052 0.41490 0.41929 0.42367 0.42805 0.43244 0.43290 0.43729 0.44167 0.44606 0.45044 0.45482 0.45920 0.46359 0.46798 0.47236 0.47675 0.48113 0.48551 0.48989 0.49429 0.49867 0.49867 0.50259 0.50651 0.51043 0.51435 0.51828 0.52220 0.52612 0.53004 0.53396 0.53788 0.54180 0.54573 0.54965 0.55357 0.55749 0.55749 0.56141 0.56533 0.56926 0.57318 0.57710 0.58102 0.58494 0.58886 0.59175 0.59465 0.59754 0.60044 0.60044 0.60230 0.60519 0.60808 0.61098 0.61450 0.61450 0.61762 0.61762 0.62073 0.62073 0.62385 0.62385 0.62696 0.63049 0.63049 0.63361 0.63361 0.63672 0.63672 0.63984 0.63984 0.64295 0.64647 0.64999 0.65743 0.66095 0.66447 0.66755 0.67063 0.67372 0.67679 0.67679 0.67903 0.68211 0.68519 0.68827 0.69528 0.69835 0.70143 0.70143 0.70367 0.70367 0.70591 0.70591 0.70815 0.71123 0.71123 0.71123 0.71263 0.71263 0.71523 0.71523 0.71523 0.71716 0.71716 0.71976 0.71976 0.71976 0.72170 0.72170 0.72170 0.72365 0.72365 0.72365 0.72505 0.72505 0.72712 0.72712 0.72919 0.72919 0.73126 0.73426 0.73725 0.74118 0.74902 0.75294 0.75294 0.75686 0.76078 0.76078 0.76078 0.76471 0.76863 0.77255 0.77647 0.78039 0.78431 0.79608 0.81176 0.82353 0.83529 0.84706 0.86275 0.87451 0.88627 0.90196 0.91373 0.92941 0.94902 0.96471 0.98431 1.00000 1.00000 1.00000 1.00000"></feFuncR>
+        <feFuncG type="table" tableValues="0.00000 0.00431 0.00862 0.01294 0.01726 0.02549 0.02980 0.03412 0.03843 0.04275 0.04706 0.05137 0.05569 0.06392 0.06824 0.07255 0.07686 0.08118 0.08549 0.08980 0.09411 0.10236 0.10667 0.11098 0.11529 0.11960 0.12393 0.12824 0.13255 0.14078 0.14509 0.14941 0.15373 0.15804 0.16235 0.16667 0.17098 0.17922 0.18353 0.18784 0.19216 0.19647 0.20078 0.20510 0.20941 0.21765 0.22196 0.22627 0.23058 0.23491 0.23922 0.24353 0.24784 0.25607 0.26040 0.26471 0.26902 0.27333 0.27765 0.28196 0.28628 0.29451 0.29882 0.30314 0.30745 0.31176 0.31608 0.32039 0.32471 0.33294 0.33725 0.34157 0.34589 0.35020 0.35451 0.35882 0.36313 0.37138 0.37569 0.38000 0.38431 0.38862 0.39294 0.39726 0.40157 0.40980 0.41412 0.41843 0.42275 0.42706 0.43137 0.43569 0.44000 0.44823 0.45255 0.45686 0.46118 0.46549 0.46980 0.47411 0.47844 0.48667 0.49098 0.49529 0.49960 0.50393 0.50824 0.51255 0.51686 0.52510 0.52941 0.53373 0.53804 0.54235 0.54667 0.55098 0.55529 0.56353 0.56784 0.57216 0.57647 0.58039 0.58431 0.58824 0.59216 0.60000 0.60392 0.60784 0.61177 0.61569 0.61961 0.62353 0.62745 0.63530 0.63922 0.64314 0.64706 0.65098 0.65490 0.65882 0.66275 0.67059 0.67451 0.67843 0.68235 0.68628 0.68933 0.69238 0.69542 0.69847 0.70152 0.70458 0.70763 0.71068 0.71373 0.71730 0.71730 0.72054 0.72412 0.72412 0.72737 0.73095 0.73095 0.73419 0.73777 0.73777 0.74100 0.74458 0.74458 0.74783 0.75141 0.75141 0.75465 0.75823 0.76573 0.76930 0.77681 0.78039 0.78360 0.78681 0.79001 0.79715 0.80036 0.80356 0.80677 0.80998 0.81320 0.82032 0.82353 0.82674 0.82994 0.82994 0.83244 0.83565 0.83886 0.83886 0.84136 0.84456 0.84456 0.84706 0.84706 0.84986 0.84986 0.85267 0.85267 0.85267 0.85490 0.85490 0.85490 0.85714 0.85714 0.85714 0.85938 0.85938 0.86196 0.86196 0.86431 0.86431 0.86667 0.86667 0.86902 0.87216 0.87529 0.87843 0.88627 0.89020 0.89804 0.90196 0.90196 0.90588 0.90980 0.90980 0.91373 0.91765 0.91765 0.92157 0.92157 0.92549 0.92941 0.93333 0.94118 0.94510 0.94902 0.95294 0.95686 0.96471 0.96863 0.97255 0.97647 0.98431 0.98824 0.99608 1.00000 1.00000 1.00000 1.00000"></feFuncG>
+        <feFuncB type="table" tableValues="0.00000 0.00423 0.01239 0.01663 0.02086 0.02510 0.03325 0.03749 0.04173 0.04988 0.05412 0.05835 0.06651 0.07075 0.07498 0.07922 0.08737 0.09160 0.09585 0.10400 0.10823 0.11247 0.12063 0.12487 0.12910 0.13333 0.14149 0.14572 0.14996 0.15812 0.16235 0.16659 0.17082 0.17898 0.18322 0.18745 0.19560 0.19985 0.20408 0.21224 0.21647 0.22070 0.22494 0.23310 0.23733 0.24157 0.24972 0.25397 0.25820 0.26635 0.27059 0.27482 0.27906 0.28722 0.29145 0.29568 0.30384 0.30808 0.31232 0.31655 0.32470 0.32894 0.33318 0.34133 0.34557 0.34980 0.35796 0.36220 0.36643 0.37067 0.37882 0.38305 0.38730 0.39545 0.39969 0.40392 0.41208 0.41632 0.42055 0.42478 0.43294 0.43717 0.44142 0.44957 0.45380 0.45804 0.46620 0.47043 0.47467 0.47890 0.48706 0.49130 0.49553 0.50369 0.50792 0.51215 0.51639 0.52455 0.52879 0.53302 0.54117 0.54542 0.54965 0.55780 0.56204 0.56627 0.57050 0.57867 0.58290 0.58714 0.59529 0.59953 0.60377 0.61192 0.61615 0.62039 0.62463 0.63279 0.63702 0.64125 0.64941 0.65334 0.65726 0.66118 0.66902 0.67294 0.67687 0.68471 0.68863 0.69255 0.70040 0.70432 0.70824 0.71216 0.72000 0.72392 0.72785 0.73569 0.73961 0.74353 0.75138 0.75530 0.75922 0.76314 0.77098 0.77490 0.77813 0.78135 0.78458 0.78780 0.79494 0.79817 0.80140 0.80462 0.80784 0.81149 0.81149 0.81486 0.81852 0.82217 0.82217 0.82554 0.82919 0.82919 0.83256 0.83621 0.83986 0.83986 0.84324 0.84689 0.85054 0.85054 0.85391 0.86148 0.86906 0.87270 0.88027 0.88785 0.89120 0.89455 0.90182 0.90517 0.90852 0.91580 0.91915 0.92249 0.92976 0.93312 0.94039 0.94374 0.94709 0.94709 0.94987 0.95322 0.95658 0.95658 0.95936 0.96271 0.96271 0.96549 0.96896 0.96896 0.96896 0.97154 0.97502 0.97502 0.97502 0.97759 0.97759 0.98062 0.98062 0.98062 0.98319 0.98319 0.98604 0.98604 0.98870 0.99200 0.99530 0.99530 0.99796 0.99796 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000"></feFuncB>
+      </feComponentTransfer>
+    </filter>
+    <filter id="form-pair-blue" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix type="matrix" values=".36 .47 .17 0 0  .36 .47 .17 0 0  .36 .47 .17 0 0  0 0 0 1 0"></feColorMatrix>
+      <feComponentTransfer result="palette">
+        <feFuncR type="table" tableValues="0.00000 0.00436 0.00873 0.01702 0.02139 0.02575 0.03012 0.03448 0.03884 0.04714 0.05150 0.05587 0.06023 0.06460 0.07289 0.07725 0.08162 0.08598 0.09035 0.09471 0.10300 0.10737 0.11173 0.11610 0.12046 0.12876 0.13312 0.13748 0.14185 0.14621 0.15058 0.15887 0.16324 0.16760 0.17196 0.17633 0.18462 0.18899 0.19335 0.19772 0.20208 0.20645 0.21474 0.21910 0.22347 0.22783 0.23219 0.24049 0.24485 0.24922 0.25358 0.25795 0.26232 0.27060 0.27497 0.27933 0.28370 0.28807 0.29636 0.30072 0.30508 0.30945 0.31381 0.32211 0.32647 0.33084 0.33520 0.33956 0.34394 0.35222 0.35659 0.36095 0.36531 0.36968 0.37797 0.38234 0.38670 0.39107 0.39543 0.39980 0.40809 0.41245 0.41682 0.42118 0.42556 0.43384 0.43820 0.44257 0.44693 0.45130 0.45567 0.46396 0.46832 0.47268 0.47705 0.48142 0.48971 0.49407 0.49844 0.50280 0.50717 0.51154 0.51982 0.52419 0.52855 0.53291 0.53729 0.54557 0.54994 0.55430 0.55867 0.56205 0.56543 0.57273 0.57610 0.57948 0.58286 0.58625 0.58625 0.58908 0.59246 0.59583 0.59921 0.59921 0.60204 0.60543 0.60543 0.60895 0.60895 0.60895 0.61228 0.61228 0.61228 0.61228 0.61540 0.61540 0.61540 0.61873 0.61873 0.61873 0.62205 0.62205 0.62205 0.62205 0.62519 0.62519 0.62519 0.62851 0.62851 0.62851 0.63184 0.63184 0.63184 0.63184 0.63496 0.63496 0.63496 0.63829 0.63829 0.64181 0.64553 0.64553 0.64906 0.65278 0.65278 0.65631 0.66003 0.66356 0.66356 0.66670 0.66670 0.66986 0.67339 0.67339 0.67653 0.67653 0.67968 0.67968 0.68282 0.68282 0.68597 0.68597 0.68912 0.68912 0.69227 0.69227 0.69541 0.69541 0.69541 0.69820 0.69820 0.69820 0.69820 0.69820 0.70027 0.70027 0.70027 0.70308 0.70308 0.70308 0.70308 0.70552 0.70552 0.70552 0.70834 0.70834 0.70834 0.70834 0.71078 0.71078 0.71078 0.71342 0.71342 0.71342 0.71342 0.71553 0.71553 0.71553 0.71553 0.71764 0.71764 0.71764 0.72021 0.72021 0.72021 0.72021 0.72233 0.72233 0.72233 0.72376 0.72666 0.72666 0.72666 0.72753 0.73043 0.73725 0.75294 0.76471 0.77647 0.78431 0.80000 0.81176 0.82745 0.84314 0.85490 0.87059 0.88627 0.89804 0.91373 0.93333 0.95686 0.98039 1.00000 1.00000 1.00000 1.00000"></feFuncR>
+        <feFuncG type="table" tableValues="0.00000 0.00430 0.01251 0.01682 0.02504 0.02933 0.03755 0.04186 0.04615 0.05437 0.05866 0.06689 0.07119 0.07548 0.08370 0.08800 0.09622 0.10052 0.10874 0.11303 0.11733 0.12556 0.12985 0.13807 0.14237 0.14666 0.15489 0.15918 0.16740 0.17170 0.17992 0.18422 0.18852 0.19673 0.20104 0.20926 0.21355 0.21785 0.22607 0.23037 0.23859 0.24289 0.25110 0.25541 0.25970 0.26792 0.27222 0.28044 0.28474 0.28904 0.29725 0.30155 0.30978 0.31407 0.32229 0.32659 0.33088 0.33911 0.34341 0.35162 0.35592 0.36021 0.36844 0.37274 0.38095 0.38525 0.39348 0.39777 0.40207 0.41029 0.41459 0.42281 0.42711 0.43140 0.43962 0.44393 0.45214 0.45644 0.46465 0.46896 0.47326 0.48147 0.48577 0.49400 0.49829 0.50259 0.51081 0.51510 0.52333 0.52763 0.53584 0.54014 0.54444 0.55266 0.55696 0.56517 0.56947 0.57377 0.58199 0.58629 0.59451 0.59880 0.60703 0.61133 0.61562 0.62384 0.62815 0.63636 0.64066 0.64496 0.65317 0.65664 0.66402 0.66748 0.67486 0.67833 0.68179 0.68525 0.68871 0.69217 0.69563 0.69563 0.69864 0.70210 0.70556 0.70902 0.70902 0.71260 0.71260 0.71260 0.71602 0.71602 0.71960 0.71960 0.71960 0.72303 0.72303 0.72303 0.72644 0.72644 0.72644 0.72986 0.72986 0.73344 0.73344 0.73344 0.73685 0.73685 0.73685 0.74027 0.74027 0.74027 0.74369 0.74369 0.74728 0.74728 0.74728 0.75069 0.75069 0.75428 0.75803 0.76178 0.76553 0.76553 0.76912 0.77288 0.77663 0.78022 0.78022 0.78348 0.78707 0.79067 0.79427 0.79427 0.79753 0.80112 0.80112 0.80438 0.80797 0.80797 0.81125 0.81125 0.81451 0.81451 0.81777 0.81777 0.82103 0.82103 0.82103 0.82400 0.82400 0.82400 0.82698 0.82698 0.82698 0.82996 0.82996 0.82996 0.83294 0.83294 0.83294 0.83592 0.83592 0.83922 0.83922 0.83922 0.84220 0.84220 0.84549 0.84549 0.84549 0.84833 0.84833 0.84833 0.84833 0.85072 0.85072 0.85072 0.85072 0.85311 0.85311 0.85311 0.85588 0.85588 0.85588 0.85588 0.85827 0.85827 0.86094 0.86094 0.86313 0.86620 0.86620 0.86840 0.87145 0.87843 0.89804 0.91373 0.91765 0.92549 0.92941 0.93725 0.94118 0.94510 0.95294 0.95686 0.96078 0.96863 0.97255 0.98039 0.98824 0.99216 1.00000 1.00000 1.00000 1.00000"></feFuncG>
+        <feFuncB type="table" tableValues="0.00000 0.00814 0.01236 0.02051 0.02865 0.03288 0.04103 0.04525 0.05339 0.06153 0.06576 0.07390 0.08204 0.08627 0.09442 0.10256 0.10678 0.11492 0.11915 0.12729 0.13543 0.13965 0.14781 0.15595 0.16017 0.16831 0.17646 0.18068 0.18882 0.19304 0.20120 0.20934 0.21356 0.22170 0.22985 0.23407 0.24221 0.24643 0.25458 0.26273 0.26695 0.27510 0.28324 0.28746 0.29560 0.30375 0.30797 0.31612 0.32034 0.32849 0.33663 0.34085 0.34899 0.35714 0.36136 0.36950 0.37765 0.38188 0.39002 0.39424 0.40238 0.41053 0.41475 0.42289 0.43104 0.43527 0.44341 0.45155 0.45577 0.46392 0.46814 0.47628 0.48443 0.48866 0.49680 0.50494 0.50916 0.51731 0.52545 0.52967 0.53782 0.54205 0.55019 0.55833 0.56255 0.57070 0.57884 0.58306 0.59121 0.59543 0.60358 0.61172 0.61595 0.62409 0.63223 0.63645 0.64460 0.65274 0.65697 0.66511 0.66934 0.67748 0.68562 0.68984 0.69799 0.70613 0.71035 0.71850 0.72665 0.73087 0.73901 0.74256 0.75004 0.75752 0.76107 0.76854 0.77210 0.77565 0.77920 0.78276 0.78631 0.78986 0.79342 0.79697 0.80053 0.80408 0.80408 0.80773 0.80773 0.81138 0.81138 0.81138 0.81491 0.81491 0.81856 0.81856 0.81856 0.82207 0.82207 0.82572 0.82572 0.82572 0.82924 0.82924 0.82924 0.83275 0.83275 0.83641 0.83641 0.83641 0.83993 0.83993 0.84358 0.84358 0.84358 0.84710 0.84710 0.85075 0.85075 0.85440 0.85818 0.86198 0.86968 0.87347 0.87726 0.88104 0.88484 0.88849 0.89215 0.89215 0.89554 0.89920 0.90286 0.90652 0.91018 0.91384 0.91384 0.91723 0.92089 0.92455 0.92455 0.92794 0.92794 0.93135 0.93135 0.93474 0.93474 0.93813 0.93813 0.94155 0.94155 0.94155 0.94472 0.94472 0.94472 0.94789 0.94789 0.94789 0.95105 0.95105 0.95105 0.95423 0.95423 0.95765 0.95765 0.95765 0.96082 0.96082 0.96423 0.96423 0.96423 0.96729 0.96729 0.96729 0.97029 0.97029 0.97361 0.97361 0.97361 0.97661 0.97661 0.97661 0.97961 0.97961 0.97961 0.97961 0.98230 0.98230 0.98522 0.98845 0.99169 0.99169 0.99423 0.99746 0.99746 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000 1.00000"></feFuncB>
+      </feComponentTransfer>
+      
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -15 0 15 0 -0.15" result="blueMask"></feColorMatrix>
+      <feComposite in="palette" in2="blueMask" operator="in" result="mesh"></feComposite>
+      <feComposite in="mesh" in2="SourceGraphic" operator="over"></feComposite>
+    </filter>
+  </defs>
+  <symbol id="document" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4"></path></symbol>
+  <symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="m10 9 5 3-5 3z"></path></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"></path></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"></path></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"></path></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"></path></symbol>
+  <symbol id="focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2" fill="currentColor"></circle><path d="M12 2v3M2 12h3M12 19v3M19 12h3"></path></symbol>
+  <symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"></path></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"></path></symbol>
+</svg>
+  <aside>
+  <a class="brand" href="#top"><img src="mark.svg" alt="">TaoGesture</a>
+  <button class="menu" aria-expanded="false" aria-controls="toc">Explore <span>⌄</span></button>
+  <nav id="toc" aria-label="On this page">
+    <a href="#applications" class="current"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 15 9-7 1 4 7-3 1-4-7-4 5z"></path></svg>Applications</a>
+    <a href="#overview"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>Overview</a>
+    <a href="#method"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#layers"></use></svg>Method</a>
+    <a href="#comparisons"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="2"></rect><rect x="14" y="4" width="7" height="16" rx="2"></rect></svg>Comparisons</a>
+    <a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 16v-5m6 5V4m6 12V8"></path></svg>Results</a>
+  </nav>
+  <a class="back" href="#top"><svg><use href="#up"></use></svg>Back to top</a>
+</aside>
+  <main id="top">
+    <header>
+    <svg class="trail" viewBox="0 0 1100 320" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke-width="1.35" stroke="#839dc4">
+        <path d="M-20 217 C52 172 42 71 131 93 S139 198 62 186 S-3 75 211 -20"></path>
+        <path opacity=".45" d="M-20 236 C52 191 42 90 131 112 S139 217 62 205 S-3 94 211 -1"></path>
+        <circle cx="131" cy="93" r="5" fill="#839dc4"></circle>
+        <circle cx="131" cy="93" r="13"></circle>
+      </g>
+      <g fill="none" stroke-width="1.35" stroke="#cf8c78">
+        <path d="M884 340Q1079 236 1020 149C967 73 892 210 997 226Q1052 236 1130 160"></path>
+        <path opacity=".55" d="M909 340Q1104 236 1045 149C992 73 917 210 1022 226Q1077 236 1155 160"></path>
+        <circle cx="997" cy="226" r="5" fill="#cf8c78"></circle><circle cx="997" cy="226" r="13"></circle>
+      </g>
+    </svg>
+    <h1 class="wordmark">TaoGesture</h1>
+    <p class="paper-title"><span>StrokeForm: Semantic</span> <span>Co-Speech Gesture Generation</span><br class="desktop"> <span>with Kinematically</span> <span>Grounded Motion Tokens</span></p>
+    <ul class="author" aria-label="Authors">
+      <li>Jingchuan Hu</li><li>Hongyun Yu</li><li>Gaige Wang</li><li>Jianchuan Chen</li><li aria-describedby="project-leaders corresponding-author">Zhiwen Chen<sup class="author-role leader-mark" aria-hidden="true" title="Project leader">†</sup><sup class="author-role" aria-hidden="true" title="Corresponding author"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><path d="m3 6 9 7 9-7"></path></svg></sup></li><li aria-describedby="project-leaders">Chengfei Lv<sup class="author-role leader-mark" aria-hidden="true" title="Project leader">†</sup></li>
+    </ul>
+    <div class="byline-meta">
+      <p class="affiliation">
+        <span class="org-logos"><img src="assets/alibaba.svg" width="36" height="19" alt="Alibaba"><img src="assets/taotian.png" width="24" height="24" alt="淘天集团" lang="zh-CN"></span>
+        <span><a href="https://github.com/alibaba/Taobao3D" target="_blank" rel="noopener noreferrer">Taobao3D Team</a>, Alibaba Group</span>
+      </p>
+      <p class="venue">ICLR 2027</p>
+      <p class="role-notes">
+        <span id="project-leaders"><b aria-hidden="true">†</b> Project Leaders</span>
+        <span id="corresponding-author"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><path d="m3 6 9 7 9-7"></path></svg> Corresponding author</span>
+      </p>
+    </div>
+    <div class="resources">
+      <a href="assets/strokeform.pdf?v=18e60e0b754354" target="_blank" rel="noopener"><svg><use href="#document"></use></svg>Paper</a>
+      <a href="#applications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 15 9-7 1 4 7-3 1-4-7-4 5z"></path></svg>Applications</a>
+      <a href="#comparisons"><svg><use href="#layers"></use></svg>Comparisons</a>
+    </div>
+    <div id="lead" role="region" aria-label="Gesture timing and form">
+      <div class="lead-copy">
+        <div class="lead-key"><span class="lead-index">Stroke peak</span><time id="lead-time" datetime="PT2.5S">00:02.50</time><span class="form-k">Form</span><span id="lead-form">Fingers spread</span></div>
+        <div class="lead-quote"><span><button type="button" data-hit="0" aria-label="Pause at the stroke peak for Five" aria-pressed="true">Five</button> colors.</span><span>Pick <button type="button" data-hit="1" aria-label="Pause at the stroke peak for two" aria-pressed="false">two</button>.</span></div>
+        <p class="lead-help">Select a word to pause at the stroke peak.</p>
+        <div class="lead-audio">
+          <button id="lead-play" type="button" aria-label="Play motion"><svg aria-hidden="true"><use href="#play"></use></svg></button>
+          <div class="lead-rail"><div id="lead-bars" aria-hidden="true"></div><i aria-hidden="true"></i>
+           <input type="range" id="lead-seek" min="0" max="208" value="60" step="1" aria-label="Scrub gesture frames"></div>
+          <button id="lead-volume" type="button" aria-label="Play with English audio" title="Play with English audio" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"></path><path class="off" d="m16 9 5 6m0-6-5 6"></path><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"></path></svg></button>
+        </div>
+        <a id="lead-go" href="#applications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12m9-5-9 5-9-5"></path></svg>Explore in 3D<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></a>
+        <a id="lead-generated" href="#planning">Compare gesture planning <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"></path></svg></a>
+      </div>
+      <div class="lead-view">
+       <div id="performance-language" role="group" aria-label="Demo language">
+         <button type="button" data-lang="en" aria-pressed="true" title="English performances" lang="en">EN</button>
+         <button type="button" data-lang="zh" aria-pressed="false" title="中文表演" lang="zh-CN">中文</button>
+       </div>
+       <div class="lead-visual">
+       <div id="lead-cases" role="group" aria-label="Choose a gesture scene"></div>
+       <button type="button" class="scene-arrow" id="lead-prev" aria-label="Previous scene" aria-controls="lead-cases" title="Previous scene"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"></path></svg></button>
+       <div class="lead-media">
+       <video id="lead-film" playsinline muted preload="metadata" aria-label="SMPL-X, SMPL-X–Guided 3DGS Avatar and SMPL-X–Guided H3."></video>
+       <script>(function(){const firstFilms = [{"poster":"assets/lead/en/case-2.jpg?v=5ae39394bfe316","src":"assets/lead/en/case-2.mp4?v=911bf23d461d6f","bytes":1513928},{"poster":"assets/lead/case-2.jpg?v=e6e31ff24f356b","src":"assets/lead/case-2.mp4?v=16c252129fe143","bytes":2006515}];
+
+         const film=document.getElementById('lead-film')
+         const first=firstFilms[Number(new URLSearchParams(location.search).get('lang')==='zh')]
+         film.poster=first.poster
+         film.dataset.bytes=first.bytes
+         if(!navigator.connection?.saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches && (!location.hash||location.hash==='#top')){
+           film.preload='auto'
+           film.src=first.src
+         }
+       })();</script>
+       <div class="lead-shot">
+       <canvas id="lead-space" tabindex="-1" role="group" aria-label="3D gesture comparison. Use arrow keys to rotate, plus or minus to zoom, and Home to reset." hidden></canvas>
+       <svg class="lead-overlay" aria-hidden="true" viewBox="0 0 1344 728">
+        <g id="lead-tracks"><g><path></path><circle></circle><circle></circle></g><g><path></path><circle></circle><circle></circle></g></g>
+       </svg>
+       <div class="orbit-tools">
+         <button type="button" id="lead-enable" aria-controls="lead-space" disabled><svg class="video-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"></rect><path d="m16 10 6-4v12l-6-4z"></path></svg><svg class="orbit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5a10 5 0 1 1-3 5M6 2v4H2M12 10v10"></path></svg><b>Loading 3D…</b></button>
+         <button type="button" id="lead-fit" hidden aria-pressed="false" aria-label="Full body" title="Show full body (F)" aria-controls="lead-space"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V3h4m10 0h4v4M3 17v4h4m10 0h4v-4"></path><circle cx="12" cy="6" r="1.55"></circle><path d="M8 10h8m-4 0v4m-2.5 4.5L12 14l2.5 4.5"></path></svg><b>Full body</b></button>
+     <button type="button" id="lead-follow" hidden aria-pressed="true" aria-label="Head follows camera">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+    <path d="M3 7V4h4m10 0h4v3M3 17v3h4m10 0h4v-3"></path>
+    <path d="M4 12s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5Z"></path>
+    <circle cx="12" cy="12" r="2.3"></circle>
+  </svg>
+</button>
+         <button type="button" id="lead-reset" hidden title="Reset 3D view" aria-label="Reset 3D view"><svg aria-hidden="true"><use href="#restart"></use></svg></button>
+       </div>
+       <span class="mesh-tag"><b>Generated motion</b><small>SMPL-X</small></span><span class="actor-tag" aria-describedby="avatar-note"><b>3DGS Avatar<sup aria-hidden="true">*</sup></b><small>SMPL-X–Guided</small></span>
+       </div>
+       <div class="lead-reference" role="group" aria-label="SMPL-X–Guided H3" title="H3 follows the SMPL-X mesh video, using two character images and no speech input.">
+        <svg class="lead-overlay" aria-hidden="true" viewBox="0 0 672 728"><g id="h3-tracks"></g></svg>
+        <span class="ref-tag"><b>H3 Video</b><small>SMPL-X–Guided</small></span>
+       </div>
+       </div>
+       <button type="button" class="scene-arrow" id="lead-next" aria-label="Next scene" aria-controls="lead-cases" title="Next scene"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button>
+       </div>
+      </div>
+    </div>
+  </header>
+  <p id="avatar-note"><span><sup aria-hidden="true">*</sup>All avatars were generated with our team’s <i>feed-forward</i> <strong>Large Avatar Model</strong>.</span><em>Coming soon</em></p>
+    <section id="applications" class="part" aria-labelledby="apps-heading">
+    <h2 id="apps-heading">Applications</h2>
+    <div class="demo-picker" role="tablist" aria-label="Applications">
+      <button type="button" role="tab" id="tab-playground" aria-controls="playground" aria-selected="true" tabindex="0">Playground</button>
+      <button type="button" role="tab" id="tab-application" aria-controls="application" aria-selected="false" tabindex="-1" title="Apple Vision Pro" aria-label="Apple Vision Pro">AVP</button>
+    </div>
+  <div id="playground" role="tabpanel" aria-labelledby="tab-playground">
+    <div class="stage-plaque" aria-hidden="true"><b>Playground</b><span>5 booths &nbsp; · &nbsp; 14 gestures</span></div>
+    <iframe title="TaoGesture Applications · TaobaoVision" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <noscript><a href="playground/en/tour.mp4">Watch the English tour</a> · <a href="playground/tour.mp4" lang="zh-CN">观看中文导览</a></noscript>
+  </div>
+    <div class="demo-group" id="application" role="tabpanel" aria-labelledby="tab-application" hidden>
+      <h3>Real-time avatar interaction on Apple Vision Pro</h3>
+      <video class="movie" controls muted playsinline preload="none" src="assets/demos/application.mp4" data-poster="assets/demos/application.jpg" aria-label="Real-time avatar interaction on Apple Vision Pro"></video>
+    </div>
+  </section>
+    <section id="overview" aria-labelledby="overview-heading" data-view="first">
+    <h2 id="overview-heading">Overview</h2>
+    <p class="ov-thesis">StrokeForm aligns the <em>stroke peak</em> with a word and guides the gesture’s <strong>form</strong> at that moment.</p>
+    <div class="ov-stage" data-mode="plan">
+      <section id="abstract" aria-labelledby="abstract-heading">
+        <div class="abstract-heading">
+          <h3 id="abstract-heading">Abstract</h3>
+          <div class="paper-links"><a href="assets/strokeform.pdf?v=18e60e0b754354#page=1" target="_blank" rel="noopener">Read paper ↗</a><a href="#citation">Cite this paper ↓</a></div>
+        </div>
+        <div class="abstract-copy">
+          <p>Semantic co-speech gestures can take different forms even when they express the same meaning. For example, a speaker can indicate “left” with an extended index finger or an open hand. Generating either gesture requires coordinating the intended form with the relevant moment in speech.</p>
+          <p>We present <strong>StrokeForm</strong>, a framework that connects language-based gesture planning to motion generation through kinematically grounded motion tokens. An adapted language model links a gesture form to a linguistic trigger, and a scheduler places the stroke peak within the trigger span. Users can also specify gesture events directly. A grounded tokenizer maps supported arm configurations, palm orientations, and handshapes to fixed stroke-token addresses. A speech-conditioned masked infiller preserves these anchors and generates the surrounding motion, while phase conditioning guides realization at the scheduled peak.</p>
+          <p>In a cross-method study on BEAT2, planner-guided StrokeForm-VQ achieves the highest mean semantic matching score among the evaluated generators. With speech and timing held fixed, users can edit the requested gesture form and let StrokeForm regenerate the surrounding motion.</p>
+        </div>
+      </section>
+      <div class="ov-head">
+        <div class="demo-picker ov-tabs" role="tablist" aria-label="Overview">
+          <button role="tab" id="ov-plan" aria-controls="plan-result" aria-selected="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="5.5" rx="1.4"></rect><path d="M12 8v4M5.5 16v-4h13v4"></path><rect x="2.5" y="16" width="6" height="5.5" rx="1.4"></rect><rect x="15.5" y="16" width="6" height="5.5" rx="1.4"></rect></svg>Gesture Planner
+          </button>
+          <button role="tab" id="ov-control" aria-controls="gesture-lab" aria-selected="false" tabindex="-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 7H6m5.5 0h10m-19 10h10m5.5 0h3.5"></path><circle cx="8.75" cy="7" r="2.75"></circle><circle cx="15.25" cy="17" r="2.75"></circle></svg>Form Control
+          </button>
+        </div>
+        <div class="ov-meta"><a class="ov-source" href="assets/strokeform.pdf?v=18e60e0b754354#page=1" target="_blank" rel="noopener">Figure 1 ↗</a></div>
+      </div>
+      <div class="ov-panels">
+<div class="plan-demo" id="plan-result" role="tabpanel" aria-labelledby="ov-plan" data-plan="first">
+        <div class="ov-story">
+          <div class="ov-script-column">
+        <div class="pl-input">
+          <div class="pl-source">
+            <div class="pl-selector">
+            <button id="pl-rotate" type="button" aria-label="Pause clip rotation" title="Pause clip rotation">
+              <svg class="pl-symbol" aria-hidden="true"><use href="#pause"></use></svg>
+              <svg viewBox="0 0 34 34" class="pl-ring" aria-hidden="true"><circle cx="17" cy="17" r="15.5" pathLength="1"></circle></svg>
+            </button>
+            <div class="ov-words" role="group" aria-label="Choose a speech excerpt">
+              <button data-word="first" aria-pressed="true">Clip 1</button>
+              <button data-word="excellent" aria-pressed="false">Clip 2</button>
+              <button data-word="me" aria-pressed="false">Clip 3</button>
+            </div>
+            </div>
+          </div>
+          <blockquote id="ov-quote" aria-label="Time-aligned transcript"></blockquote>
+        </div>
+          <div class="ov-script">
+            <div class="ov-model">
+              <img src="assets/plan/qwen.svg" width="48" height="48" alt="">
+              <div class="pl-identity"><h3>Gesture Planner</h3><small>Qwen3-8B fine‑tuned with LoRA</small></div>
+              <button type="button" id="pl-show" aria-haspopup="dialog">View plan <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button>
+            </div>
+            <div class="pl-steps" aria-live="polite" aria-atomic="true">
+              <div class="pl-row" data-step="trigger"><div><span>Trigger</span><strong id="pl-trigger"></strong><time id="pl-span"></time></div></div>
+              <div class="pl-row" data-step="intent"><div><span>Intent</span><strong id="pl-intent"></strong></div><p id="pl-why"></p></div>
+              <div class="pl-row" data-step="form"><div><span>Form</span><strong id="pl-form"></strong></div><p id="ov-intent"></p></div>
+            </div>
+          </div>
+          </div>
+          <div class="ov-pose-column">
+          <div class="ov-motion">
+            <div class="pl-step-label" hidden></div>
+            <div class="ov-pose-row" aria-label="Five poses from the paper. Select one to highlight it." role="group"></div>
+            <div class="ov-axis" aria-hidden="true"><span>Before</span><b>Stroke peak</b><span>After</span></div>
+            <button id="ov-loupe" type="button" aria-label="Inspect hand" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"></circle><path d="M15 15l6 6M7 10h6m-3-3v6"></path></svg><span>Inspect hand</span>
+            </button>
+            <div class="ov-magnifier" aria-hidden="true" hidden><img alt=""></div>
+          </div>
+        <div class="ov-encoding">
+          <div class="ov-note"><h3>Planned form</h3><span>Stroke tokens</span></div>
+          <dl class="ov-factors">
+            <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8 11 7-13"></path><circle cx="4" cy="7" r="1.8"></circle><circle cx="12" cy="18" r="1.8"></circle><circle cx="19" cy="5" r="1.8"></circle></svg>Arm configuration</dt><dd></dd></div>
+            <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15" rx="9" ry="4"></ellipse><path d="M12 15V3m-4 4 4-4 4 4"></path></svg>Palm orientation</dt><dd></dd></div>
+            <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13-1-6q0-3 2.5-1L8 11V4q1-3 3-1v8l1-8q2-2 3 0l-1 9 2-6q2-2 3 .5l-1 8 2-2q3-2 2 1l-4 6q-1 2-5 2-6 0-8-8Z"></path></svg>Handshape</dt><dd></dd></div>
+          </dl>
+        </div>
+          </div>
+        </div>
+          <div class="pl-audio">
+            <button id="pl-run" type="button"><svg aria-hidden="true"><use href="#play"></use></svg><span>Play example</span></button>
+            <div class="pl-wave">
+              <div class="pl-bars" aria-hidden="true"></div><span class="pl-band"></span><i></i>
+              <input id="pl-scrub" type="range" aria-label="Speech time in the source recording" step="0.01">
+            </div>
+            <output id="ov-range" aria-live="off"></output>
+            <audio id="planner-voice" preload="none" playsinline></audio>
+          </div>
+          <p id="pl-warning" role="status" hidden></p>
+        <dialog id="pl-dialog" aria-labelledby="pl-heading">
+          <div class="pl-dialog-head"><h3 id="pl-heading">Gesture plan</h3><button type="button" aria-label="Close plan">×</button></div>
+          <p>We fine-tuned Qwen3-8B with LoRA to predict gesture intent and form. Given a transcript, word timings and a form schema, the planner selects meaningful spans by prompting and returns a structured plan in one pass. This replay illustrates an event from Figure 1.</p>
+          <h4>Aligned words <small>seconds</small></h4>
+          <div id="pl-aligned"></div>
+          <h4>Planned event <small>Figure 1</small></h4>
+          <dl id="pl-event"></dl>
+          <p>The scheduler places the stroke peak inside the trigger interval using timing statistics for the predicted intent. The compiler maps supported forms to fixed stroke tokens. Speech guides the surrounding motion.</p>
+          <a href="assets/strokeform.pdf?v=18e60e0b754354#page=6" target="_blank" rel="noopener">Planner details · §3.4 ↗</a>
+        </dialog>
+      </div>
+<div class="lab" id="gesture-lab" role="tabpanel" aria-labelledby="ov-control" hidden inert>
+        <div class="explainer">
+          <div class="switch" role="group" aria-label="Explore gesture timing and form">
+            <button data-example="first" aria-pressed="true">Timing</button>
+            <button data-example="self" aria-pressed="false">Handshape</button>
+            <button data-example="left" aria-pressed="false">Arm &amp; hand</button>
+          </div>
+          <blockquote id="phrase" aria-live="polite"></blockquote>
+          <dl class="fc-readings">
+            <div><dt>Stroke peak</dt>
+              <dd><button id="fc-time" type="button" title="Jump to stroke peak"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 6v6l4 2"></path></svg><time></time></button></dd>
+            </div>
+            <div><dt>Intent</dt><dd id="fc-intent"></dd></div>
+          </dl>
+          <p id="explanation"></p>
+        </div>
+    <div class="examples">
+      <div class="motion-stage">
+        <img class="context-frame" data-src="assets/story/before.jpg" alt="Before the stroke">
+        <video id="pair" playsinline preload="none" data-poster="assets/story/peak.jpg" aria-label="A raised finger on the word first"></video>
+        <img class="context-frame" data-src="assets/story/after.jpg" alt="After the stroke">
+      </div>
+      <div class="captions" id="poses"></div>
+    </div>
+    <div class="controls">
+      <button id="listen" class="primary" aria-label="Play with audio"><svg><use href="#play"></use></svg><span>Play</span></button>
+      <button id="reset" title="From the beginning" aria-label="Restart"><svg><use href="#restart"></use></svg></button>
+      <div id="track">
+        <div id="wave" aria-hidden="true"></div><div id="region"></div><div id="cursor"></div><span class="cue" aria-hidden="true"></span>
+        <input type="range" id="scrub" min="0" max="4.47" step="0.001" aria-label="Gesture time">
+      </div>
+      <output id="clock">1.52 / 4.47 s</output>
+      <button id="peak"><svg><use href="#focus"></use></svg>Stroke Peak</button>
+      <button id="loop" aria-pressed="false" title="Repeat the gesture around the trigger word" aria-label="Loop the gesture"><svg viewBox="0 0 24 24"><path d="M4 11V9a4 4 0 0 1 4-4h11m-4-3 4 3-4 3M20 13v2a4 4 0 0 1-4 4H5m4-3-4 3 4 3"></path></svg><span>Loop</span></button>
+      <select aria-label="Playback speed" id="speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select>
+    </div>
+    </div>
+    </div>
+    </div>
+  </section>
+    <section class="gesture-shelf" aria-label="Gesture gallery">
+    <h2>Gesture Gallery</h2>
+    <figure class="stroke-strip" aria-label="Eight semantic gestures at their stroke peaks">
+      <div class="stroke-list">
+        <button type="button" aria-haspopup="dialog" aria-label="Inspect stroke peak for up"><img loading="lazy" data-src="assets/strokes/up.png" width="760" height="1220" alt=""><span>“up”</span></button>
+        <button type="button" aria-haspopup="dialog" aria-label="Inspect stroke peak for down"><img loading="lazy" data-src="assets/strokes/down.png" width="760" height="1220" alt=""><span>“down”</span></button>
+        <button type="button" aria-haspopup="dialog" aria-label="Inspect stroke peak for right"><img loading="lazy" data-src="assets/strokes/right.png" width="760" height="1220" alt=""><span>“right”</span></button>
+        <button type="button" aria-haspopup="dialog" aria-label="Inspect stroke peak for left"><img loading="lazy" data-src="assets/strokes/left.png" width="760" height="1220" alt=""><span>“left”</span></button>
+        <button type="button" aria-haspopup="dialog" aria-label="Inspect stroke peak for victory"><img loading="lazy" data-src="assets/strokes/victory.png" width="760" height="1220" alt=""><span>“victory”</span></button>
+        <button type="button" aria-haspopup="dialog" aria-label="Inspect stroke peak for okay"><img loading="lazy" data-src="assets/strokes/okay.png" width="760" height="1220" alt=""><span>“okay”</span></button>
+        <button type="button" aria-haspopup="dialog" aria-label="Inspect stroke peak for hello"><img loading="lazy" data-src="assets/strokes/hello.png" width="760" height="1220" alt=""><span>“hello”</span></button>
+        <button type="button" aria-haspopup="dialog" aria-label="Inspect stroke peak for this one"><img loading="lazy" data-src="assets/strokes/this-one.png" width="760" height="1220" alt=""><span>“this one”</span></button>
+      </div>
+      <figcaption><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"></circle><path d="m15 15 6 6M7 10h6m-3-3v6"></path></svg>Select a pose to see the handshape.</figcaption>
+    </figure>
+  </section>
+    <section id="method" class="part" aria-labelledby="sf-title">
+    <div class="sf-heading">
+      <div class="sf-tools">
+      <button class="sf-all" data-stage="all" aria-pressed="true" aria-label="Full method" title="Show the full method"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg><span>Full method</span></button>
+      <button class="sf-tour" type="button" aria-label="Pause method tour" title="Pause method tour"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pause"></use></svg></button>
+      </div>
+      <h2 id="sf-title">Method</h2>
+      <button class="pipeline" aria-label="Enlarge the architecture figure"><svg><use href="#expand"></use></svg><span>Figure 2</span></button>
+    </div>
+    <p class="lead">Stroke tokens connect the language plan to the motion generator.</p>
+    <div class="sf-map" data-focus="all">
+      <div class="sf-tabs" role="group" aria-label="Highlight a stage of the network">
+        <button data-stage="ground" aria-pressed="false"><small>01</small>Form grounding</button>
+        <button data-stage="plan" aria-pressed="false"><small>02</small>Gesture planning</button>
+        <button data-stage="fill" aria-pressed="false"><small>03</small>Token infilling</button>
+        <button data-stage="decode" aria-pressed="false"><small>04</small>Flow decoding</button>
+      </div>
+      <svg class="sf-bus" viewBox="0 0 1000 22" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M125 0v8q0 3 3 3h744q3 0 3-3V0M375 0v11M625 0v11M500 11v10"></path>
+        <circle cx="500" cy="11" r="2.5"></circle>
+      </svg>
+      <div class="sf-callout">
+        <p class="sf-caption" aria-live="off">Change the handshape token, keep the peak on “myself” at 3.53 s.</p>
+      </div>
+      <div class="sf-top">
+        <article data-block="ground">
+          <h3>Offline form grounding <small>Training poses</small></h3>
+          <div class="sf-keys">
+            <div class="sf-clusters" aria-label="Form clusters from Figure 2">
+              <div><i></i>Arm</div><div><i></i>Wrist</div><div><i></i>Hand</div>
+            </div>
+            <span class="sf-arrow"></span>
+            <div class="sf-dict">
+              <b>Split codebooks</b>
+              <div><span>Stroke</span><i></i></div>
+              <div><span>Free</span><i></i></div>
+            </div>
+          </div>
+        </article>
+        <div class="sf-link">Form<br> schema<span class="sf-arrow"></span></div>
+        <article data-block="plan">
+          <h3>Gesture planning <small><span title="Gesture planner fine-tuned from Qwen3-8B with LoRA"><img class="plan-mini" src="assets/plan/qwen.svg" alt="" width="16" height="16"> Planner output</span> or user input</small></h3>
+          <div class="sf-quote">“… handle all these problems by <mark>myself</mark>.” <strong>3.53 s</strong></div>
+          <div class="sf-form"><span>Right arm</span><span>Bent elbow</span><span>Two handshapes</span></div>
+        </article>
+      </div>
+      <div class="sf-bridges" aria-hidden="true">
+        <svg viewBox="0 0 1000 30" preserveAspectRatio="none">
+          <path d="M225 0v8q0 5 5 5h87q5 0 5 5v10m-4-4 4 4 4-4"></path>
+          <path d="M777 0v8q0 5-5 5H499q-5 0-5 5v10m-4-4 4 4 4-4"></path>
+          <circle cx="225" cy="6" r="2.3"></circle><circle cx="618" cy="13" r="2.3"></circle>
+        </svg>
+        <span>Compile supported forms into timed anchors</span>
+      </div>
+      <div class="sf-bottom">
+        <article data-block="fill">
+          <h3>Stroke-anchored infilling <small>8 parts × 30 steps</small></h3>
+          <div class="sf-inputs">
+            <div>Speech features<div id="sf-wave" aria-hidden="true"></div></div>
+            <div>Stroke anchors<div class="sf-tokens" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div>Token phase φ<svg viewBox="0 0 120 22" aria-hidden="true"><path d="M3 19h114M59 1v18" stroke-dasharray="2 3" stroke="#b0bed6"></path><path d="M5 18H25C44 18 50 3 59 3S76 18 93 18H115"></path><circle cx="59" cy="3" r="2.5"></circle></svg></div>
+          </div>
+          <div class="sf-transformer">
+            <div class="sf-mhead"><b>Masked Transformer</b>
+              <div class="sf-modes" role="group" aria-label="Illustrative token completion">
+                <button data-fill="0" aria-pressed="false">Masked</button>
+                <button data-fill="1" aria-pressed="true">Infilling</button>
+                <button data-fill="2" aria-pressed="false">Complete</button>
+              </div>
+            </div>
+            <div class="sf-grid" role="img" aria-label="Illustration of token infilling with fixed right arm, wrist and hand anchors">
+              <div class="sf-axis"><span>1.60 s</span><b>myself · 3.53 s</b><span>5.60 s</span></div>
+            </div>
+            <div class="sf-legend"><span><i class="sf-anchor"></i>Fixed stroke</span><span><i class="sf-free"></i>Free motion</span><span><i></i>Masked</span></div>
+          </div>
+          <div class="sf-route"><span>Part-specific heads</span><i class="sf-arrow"></i><span>Completed tokens</span></div>
+        </article>
+        <div class="sf-join" aria-hidden="true"><span class="sf-arrow"></span></div>
+        <article data-block="decode">
+          <h3>Phase-conditioned decoding</h3>
+          <div class="sf-conditioning"><span>4 frames / token</span><b>+</b><span>Frame phase γ</span></div>
+          <div class="sf-flow"><b>Flow decoder</b><small>Noise → joint rotations</small></div>
+          <div class="sf-stats"><span>SMPL-X</span><span>52 joints</span><span>30 fps</span></div>
+          <button class="sf-output" aria-label="Play both motion examples" aria-pressed="false">
+            <video muted playsinline preload="none" data-poster="assets/self.jpg" aria-hidden="true"></video>
+            <span><svg aria-hidden="true"><use href="#play"></use></svg><b>Play gesture</b></span>
+          </button>
+          <div class="sf-variants"><span>Index finger</span><span>Open hand</span></div>
+        </article>
+      </div>
+    </div>
+    <details class="cp-render-note"><summary>Reading the diagram</summary><p>The grid illustrates a four-second window. The two recorded outputs use different handshape requests with the same speech and timing.</p></details>
+    <dialog><button aria-label="Close figure">✕</button><img data-src="assets/pipeline.png" alt="Expanded architecture"></dialog>
+  </section>
+    <section id="comparisons" class="part" aria-labelledby="compare-heading">
+    <h2 id="compare-heading">Comparisons</h2>
+    <div class="demo-picker" role="tablist" aria-label="Comparisons">
+      <button type="button" role="tab" id="tab-models" aria-controls="models" aria-selected="true" tabindex="0">StrokeForm <span>vs. Baselines</span></button>
+      <button type="button" role="tab" id="tab-planning" aria-controls="planning" aria-selected="false" tabindex="-1">Audio Only <span>vs. Planner-Guided</span></button>
+      <button type="button" role="tab" id="tab-identities" aria-controls="identities" aria-selected="false" tabindex="-1">One Plan, <span>Four Speakers</span></button>
+    </div>
+    <div class="demo-group" id="models" role="tabpanel" aria-labelledby="tab-models">
+    <h3>StrokeForm, EchoMask and SemTalk on the same speech</h3>
+    <div class="clip-gallery" data-group="comparison" aria-label="Model comparison examples">
+    <div class="comparison-sequences">
+    <div class="switch" role="group" aria-label="Comparison speaker">
+      <button data-grid="scott" data-pose="2.3" data-length="40" aria-pressed="true">Scott</button>
+      <button data-grid="ayana" data-pose="15.1" data-length="38.5" aria-pressed="false">Ayana</button>
+    </div>
+    <div class="compare demo-compare">
+      <div class="cp-stage">
+        <div class="labels"><span>Ground Truth</span><span>EchoMask</span><span>SemTalk</span><b>StrokeForm</b></div>
+        <video id="grid" controls playsinline preload="none" data-poster="assets/scott-grid.jpg" aria-label="Synchronized comparison of Scott"></video>
+      </div>
+      <div class="controls cp-controls" hidden>
+        <button id="cp-play" class="primary" aria-label="Play comparison"><svg><use href="#play"></use></svg><span>Play</span></button>
+        <input type="range" id="cp-seek" aria-label="Comparison time" min="0" max="40" step="0.01" value="0">
+        <output id="cp-clock">0:00 / 0:40</output>
+        <button id="cp-pose" aria-label="Pause at the preview pose"><svg><use href="#focus"></use></svg><span>Preview pose</span></button>
+        <select id="cp-speed" aria-label="Comparison playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+        <button id="cp-full" aria-label="Full screen"><svg><use href="#expand"></use></svg></button>
+      </div>
+    </div>
+    </div>
+    </div>
+    <details class="cp-render-note">
+      <summary>How the motions are rendered</summary>
+      <p>All four views share a fixed orthographic camera and scale for each speaker.</p>
+    </details>
+    </div>
+    <div class="demo-group" id="planning" role="tabpanel" aria-labelledby="tab-planning" hidden>
+      <h3>What does the gesture planner add?</h3>
+      <div class="clip-gallery" data-group="planning" aria-label="Audio-only and planner-guided gestures">
+        <article class="demo-player" data-clip="scott" data-length="40">
+          <h4>Scott</h4>
+          <div class="demo-surface">
+            <div class="demo-names"><span>Audio only</span><b>Planner-guided</b></div>
+            <video controls playsinline preload="none" src="assets/demos/scott.mp4" data-poster="assets/demos/scott.jpg" aria-label="Scott audio-only and planner-guided gestures"></video>
+          </div>
+          <div class="demo-cues" role="group" aria-label="Scott planned strokes"></div>
+        </article>
+        <article class="demo-player" data-clip="ayana" data-length="38.5">
+          <h4>Ayana</h4>
+          <div class="demo-surface">
+            <div class="demo-names"><span>Audio only</span><b>Planner-guided</b></div>
+            <video controls playsinline preload="none" src="assets/demos/ayana.mp4" data-poster="assets/demos/ayana.jpg" aria-label="Ayana audio-only and planner-guided gestures"></video>
+          </div>
+          <div class="demo-cues" role="group" aria-label="Ayana planned strokes"></div>
+        </article>
+      </div>
+    </div>
+    <div class="demo-group" id="identities" role="tabpanel" aria-labelledby="tab-identities" hidden>
+      <h3>How does each speaker express the same intent?</h3>
+      <div class="clip-gallery" data-group="identities" aria-label="Four speakers following the same gesture plan">
+        <article class="demo-player demo-multi" data-clip="multi" data-length="50">
+        <div class="demo-surface">
+          <div class="demo-names"><span>Scott</span><span>Sophie</span><span>Nidal</span><span>Ayana</span></div>
+          <video controls playsinline preload="none" src="assets/demos/multi.mp4" data-poster="assets/demos/multi.jpg" aria-label="Four speakers under a shared gesture plan"></video>
+        </div>
+        <div class="demo-cues" role="group" aria-label="Shared planned strokes"></div>
+        </article>
+      </div>
+    </div>
+    <details class="cp-render-note" id="plan-render-note" hidden><summary>Rendering notes</summary><p>Pink marks planned gestures. The meshes are shown from fixed cameras.</p></details>
+  </section>
+    <section id="results" class="part" aria-labelledby="results-title">
+    <h2 id="results-title">Results on BEAT2</h2>
+    <div class="bench-panel main-bench" data-scope="1">
+      <div class="bench-head">
+        <h3>Quantitative comparison</h3>
+        <div class="bench-links"><a href="assets/strokeform.pdf?v=18e60e0b754354#page=7" target="_blank" rel="noopener">Table 1 ↗</a></div>
+      </div>
+      <div class="bench-tabs scope-tabs" role="group" aria-label="Metric group">
+        <button data-scope="0" aria-pressed="false">Single speaker</button>
+        <button data-scope="1" aria-pressed="true">25 speakers</button>
+        <button data-scope="2" aria-pressed="false">Human</button>
+      </div>
+      <div class="bench-table"></div>
+      <div class="bench-key"><span class="rank-first">Best</span><span class="rank-second">Second</span><span>↓ Lower</span><span>↑ Higher</span><span>→ Closer to GT</span><button class="bench-reset" type="button" hidden>Reset order</button></div>
+    </div>
+    <figure class="bench-panel plot-panel human">
+      <div class="bench-head">
+        <h3>Human evaluation</h3>
+        <div class="bench-links"><a href="assets/strokeform.pdf?v=18e60e0b754354#page=7" target="_blank" rel="noopener">Figure 5 ↗</a></div>
+      </div>
+      <div class="plot-body"></div>
+      <figcaption>Points show estimates with 95% bootstrap intervals. Zero means no preference. Ground truth is fixed at 1000 Elo.</figcaption>
+    </figure>
+    <details class="cp-render-note result-notes">
+      <summary>Study details and limitations</summary>
+      <p><strong>Motion.</strong> FGD measures Fréchet Gesture Distance. Beat consistency (BC) and diversity (DIV) are ranked by absolute distance from ground truth (GT). Only motion metrics are ranked. GT is excluded from ranking.</p>
+      <p><strong>Human evaluation.</strong> Figure 5 compares the VQ variants against other methods. Semantic fit and speech alignment use mean matching scores from −1 to 1. We resample participants for the 95% intervals. The realism difference with planning was −33 Elo (95% CI −71 to +9). <a href="assets/strokeform.pdf?v=18e60e0b754354#page=7" target="_blank" rel="noopener">Figure 5 ↗</a></p>
+      <p><strong>RVQ.</strong> In a separate comparison outside Table 1, planning raised semantic fit from 0.26 to 0.42 and speech alignment from 0.17 to 0.26. FGD rose from 0.348 to 0.416 across 25 speakers. Lower FGD is better.</p>
+      <p><strong>Geometric execution.</strong> StrokeForm targets gestures with one salient peak. Of 3,599 annotated events, 68% mapped to supported forms. StrokeForm-VQ met every measured attribute at the peak for 44.2% of supported reference events. <a href="assets/strokeform.pdf?v=18e60e0b754354#page=8" target="_blank" rel="noopener">Table 2 ↗</a></p>
+    </details>
+  </section>
+    <details class="paper-info" id="citation" open>
+    <summary>
+      <span class="paper-name">Citation</span>
+      <span class="paper-deck">Hu et al. · ICLR 2027</span>
+      <svg class="disclose" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+    </summary>
+    <div class="bib-body">
+      <pre><code>@inproceedings{hu2027strokeform,
+  title     = {{StrokeForm}: Semantic {Co-Speech} Gesture Generation with Kinematically Grounded Motion Tokens},
+  author    = {Hu, Jingchuan and Yu, Hongyun and Wang, Gaige and
+               Chen, Jianchuan and Chen, Zhiwen and Lv, Chengfei},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027}
+}</code></pre>
+      <div class="paper-links">
+        <button type="button" id="copy-bib" aria-live="polite">Copy BibTeX</button>
+        <a href="assets/strokeform.bib" download>Download .bib ↓</a>
+      </div>
+    </div>
+  </details>
+    <footer><a href="#top">TaoGesture ↑</a><span>Taobao3D Team, Alibaba Group · ICLR 2027</span></footer>
+  </main>
+  <dialog id="stroke-detail" aria-labelledby="stroke-word" aria-describedby="stroke-description">
+  <button type="button" class="stroke-close" aria-label="Close gesture"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+  <div class="stroke-view">
+    <div class="stroke-body"><img alt=""><span aria-hidden="true"></span></div>
+    <div class="stroke-copy" aria-live="polite">
+      <div class="kicker">Stroke Peak</div>
+      <h2 id="stroke-word"></h2>
+      <div class="stroke-hand"><img alt="Hand detail"></div>
+      <p id="stroke-description"></p>
+    </div>
+  </div>
+  <div class="stroke-step">
+    <button type="button" aria-label="Previous stroke"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"></path></svg></button>
+    <span></span>
+    <button type="button" aria-label="Next stroke"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7 7 7-7-7-7"></path></svg></button>
+  </div>
+</dialog>
+</body></html>
