@@ -42,9 +42,9 @@
       document.head.append(cover)
     }
   })();</script>
-  <link rel="stylesheet" href="styles.64374ce551b079.css">
+  <link rel="stylesheet" href="styles.e473bda4aebd33.css">
   <link rel="modulepreload" href="bundles/chunk-XDRYC7AX.js"><link rel="modulepreload" href="bundles/chunk-TJ3U22XF.js">
-  <script type="module" src="bundles/home-26B4UBLU.js"></script>
+  <script type="module" src="bundles/home-WT5V5GD4.js"></script>
 </head>
 <body>
   <a class="skip" href="#applications">Skip to Applications</a>
@@ -109,6 +109,69 @@
         <circle cx="997" cy="226" r="5" fill="#cf8c78"></circle><circle cx="997" cy="226" r="13"></circle>
       </g>
     </svg>
+    <div class="research" role="navigation" aria-label="PixelAI research">
+  <a class="research-home" href="https://github.com/PixelAI-Team" aria-label="PixelAI-Team on GitHub" title="PixelAI-Team on GitHub" target="_blank" rel="noopener noreferrer">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-8H9v8H5a2 2 0 0 1-2-2Z"></path></svg>
+  </a>
+  <details>
+    <summary>More Research<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"></path></svg></summary>
+    <div class="research-list">
+      <a href="https://pixelai-team.github.io/TaoAvatar/" target="_blank" rel="noopener noreferrer">
+          <strong>TaoAvatar</strong>
+          <span>CVPR 2025</span>
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"></path></svg>
+        </a><a href="https://pixelai-team.github.io/GaussianTalker/" target="_blank" rel="noopener noreferrer">
+          <strong>GaussianTalker</strong>
+          <span>ACM MM 2024</span>
+          <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"></path></svg>
+        </a>
+    </div>
+  </details>
+</div>
+<script>
+  (()=>{
+    const menu=document.querySelector('.research details')
+    const trigger=menu.querySelector('summary')
+    const links=[...menu.querySelectorAll('a')]
+    let hover=false
+    function close(){
+      menu.open=false
+      hover=false
+    }
+    menu.addEventListener('pointerenter',e=>{
+      if(e.pointerType==='mouse'&&!menu.open){
+        hover=true
+        menu.open=true
+      }
+    })
+    menu.addEventListener('pointerleave',e=>{
+      if(e.pointerType==='mouse'&&hover&&!links.includes(document.activeElement))close()
+    })
+    trigger.addEventListener('click',e=>{
+      if(hover&&menu.open&&e.detail>0)e.preventDefault()
+      hover=false
+    })
+    menu.addEventListener('keydown',e=>{
+      if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return
+      e.preventDefault()
+      hover=false
+      menu.open=true
+      const i=links.indexOf(document.activeElement)
+      const next=e.key==='ArrowDown'?i+1:i<=0?links.length-1:i-1
+      links[next%links.length].focus()
+    })
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&menu.open){
+        if(menu.contains(document.activeElement))trigger.focus()
+        close()
+      }
+    })
+    function dismiss(e){if(menu.open&&!menu.contains(e.target))close()}
+    document.addEventListener('pointerdown',dismiss)
+    document.addEventListener('focusin',dismiss)
+    for(const link of links)link.addEventListener('click',close)
+  })()
+</script>
     <h1 class="wordmark">TaoGesture</h1>
     <p class="paper-title"><span>StrokeForm: Semantic</span> <span>Co-Speech Gesture Generation</span><br class="desktop"> <span>with Kinematically</span> <span>Grounded Motion Tokens</span></p>
     <ul class="author" aria-label="Authors">
